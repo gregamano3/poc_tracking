@@ -1,0 +1,2799 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>poc_tracking</name>
+    </assembly>
+    <members>
+        <member name="T:poc_tracking.Contracts.Common.ICacheService">
+            <summary>
+            Interface for caching operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ICacheService.GetAsync``1(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a value from the cache
+            </summary>
+            <typeparam name="T">The type of the cached value</typeparam>
+            <param name="key">The cache key</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The cached value if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ICacheService.SetAsync``1(System.String,``0,System.Nullable{System.TimeSpan},System.Threading.CancellationToken)">
+            <summary>
+            Sets a value in the cache
+            </summary>
+            <typeparam name="T">The type of the value to cache</typeparam>
+            <param name="key">The cache key</param>
+            <param name="value">The value to cache</param>
+            <param name="expiration">Optional expiration time</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ICacheService.RemoveAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Removes a value from the cache
+            </summary>
+            <param name="key">The cache key</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ICacheService.RemoveAsync(System.Collections.Generic.IEnumerable{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Removes multiple values from the cache
+            </summary>
+            <param name="keys">The cache keys</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ICacheService.ExistsAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Checks if a key exists in the cache
+            </summary>
+            <param name="key">The cache key</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if the key exists, false otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ICacheService.ClearAsync(System.Threading.CancellationToken)">
+            <summary>
+            Clears all cache entries
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="T:poc_tracking.Contracts.Common.ILogger">
+            <summary>
+            Interface for logging operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ILogger.LogDebug(System.String,System.Object[])">
+            <summary>
+            Logs a debug message
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Optional message arguments</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ILogger.LogInformation(System.String,System.Object[])">
+            <summary>
+            Logs an information message
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Optional message arguments</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ILogger.LogWarning(System.String,System.Object[])">
+            <summary>
+            Logs a warning message
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Optional message arguments</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ILogger.LogError(System.String,System.Object[])">
+            <summary>
+            Logs an error message
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Optional message arguments</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ILogger.LogError(System.Exception,System.String,System.Object[])">
+            <summary>
+            Logs an error with an exception
+            </summary>
+            <param name="exception">The exception to log</param>
+            <param name="message">The message to log</param>
+            <param name="args">Optional message arguments</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ILogger.LogCritical(System.String,System.Object[])">
+            <summary>
+            Logs a critical message
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Optional message arguments</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Common.ILogger.LogCritical(System.Exception,System.String,System.Object[])">
+            <summary>
+            Logs a critical message with an exception
+            </summary>
+            <param name="exception">The exception to log</param>
+            <param name="message">The message to log</param>
+            <param name="args">Optional message arguments</param>
+        </member>
+        <member name="T:poc_tracking.Contracts.Common.IResult`1">
+            <summary>
+            Generic result interface for operation outcomes
+            </summary>
+            <typeparam name="T">The result data type</typeparam>
+        </member>
+        <member name="P:poc_tracking.Contracts.Common.IResult`1.IsSuccess">
+            <summary>
+            Indicates if the operation was successful
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Common.IResult`1.Data">
+            <summary>
+            The result data
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Common.IResult`1.ErrorMessage">
+            <summary>
+            Error message if the operation failed
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Common.IResult`1.Exception">
+            <summary>
+            Exception if the operation failed
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Common.IResult">
+            <summary>
+            Non-generic result interface for operation outcomes without data
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Common.IResult.IsSuccess">
+            <summary>
+            Indicates if the operation was successful
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Common.IResult.ErrorMessage">
+            <summary>
+            Error message if the operation failed
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Common.IResult.Exception">
+            <summary>
+            Exception if the operation failed
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.BaseAuditableEntity">
+            <summary>
+            Base abstract class for auditable entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.BaseEntity">
+            <summary>
+            Base abstract class for all entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.BaseSoftDeletableEntity">
+            <summary>
+            Base abstract class for soft deletable entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.BaseTenantEntity">
+            <summary>
+            Base abstract class for tenant-specific entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.IAuditableEntity">
+            <summary>
+            Interface for entities that support auditing (creation and modification tracking)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.IAuditableEntity.CreatedAt">
+            <summary>
+            Date and time when the entity was created
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.IAuditableEntity.UpdatedAt">
+            <summary>
+            Date and time when the entity was last modified
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.IAuditableEntity.CreatedBy">
+            <summary>
+            User ID who created the entity
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.IAuditableEntity.UpdatedBy">
+            <summary>
+            User ID who last modified the entity
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.IEntity">
+            <summary>
+            Base interface for all entities
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.IEntity.Id">
+            <summary>
+            Unique identifier for the entity
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.ISoftDeletableEntity">
+            <summary>
+            Interface for entities that support soft deletion
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.ISoftDeletableEntity.IsDeleted">
+            <summary>
+            Indicates whether the entity is soft deleted
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.ISoftDeletableEntity.DeletedAt">
+            <summary>
+            Date and time when the entity was soft deleted
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.ISoftDeletableEntity.DeletedBy">
+            <summary>
+            User ID who deleted the entity
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Entities.ITenantEntity">
+            <summary>
+            Interface for entities that belong to a tenant (multi-tenant support)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Entities.ITenantEntity.TenantId">
+            <summary>
+            Tenant ID that owns this entity
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IDriverLocationRepository">
+            <summary>
+            Repository interface for DriverLocation entities
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverLocationRepository.GetDriverLocationHistoryAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets location history for a driver
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of driver locations ordered by timestamp</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverLocationRepository.GetDriverLocationHistoryAsync(System.Guid,System.DateTime,System.DateTime,System.Threading.CancellationToken)">
+            <summary>
+            Gets location history for a driver within a time range
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="startTime">The start time</param>
+            <param name="endTime">The end time</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of driver locations within the time range</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverLocationRepository.GetLatestLocationAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets the latest location for a driver
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The latest driver location or null</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverLocationRepository.GetDriversNearLocationAsync(System.Double,System.Double,System.Double,System.Threading.CancellationToken)">
+            <summary>
+            Gets drivers within a radius of a location
+            </summary>
+            <param name="latitude">The center latitude</param>
+            <param name="longitude">The center longitude</param>
+            <param name="radiusKm">The radius in kilometers</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of driver locations within the radius</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IDriverRepository">
+            <summary>
+            Repository interface for Driver entities
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverRepository.GetByLicenseNumberAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a driver by license number
+            </summary>
+            <param name="licenseNumber">The license number</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The driver if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverRepository.GetByUserIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets drivers by user ID
+            </summary>
+            <param name="userId">The user ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of drivers belonging to the user</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverRepository.GetAvailableDriversAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets available drivers (not assigned to active orders)
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of available drivers</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IDriverRepository.IsLicenseNumberAvailableAsync(System.String,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            Checks if a license number is available
+            </summary>
+            <param name="licenseNumber">The license number to check</param>
+            <param name="excludeId">Optional ID to exclude from the check</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if the license number is available, false otherwise</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IOrderRepository">
+            <summary>
+            Repository interface for Order entities
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IOrderRepository.GetByClientIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders by client ID
+            </summary>
+            <param name="clientId">The client ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders for the client</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IOrderRepository.GetByDriverIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders by driver ID
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders for the driver</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IOrderRepository.GetByStatusAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders by status
+            </summary>
+            <param name="status">The order status</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders with the specified status</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IOrderRepository.GetByDateRangeAsync(System.DateTime,System.DateTime,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders within a date range
+            </summary>
+            <param name="startDate">The start date</param>
+            <param name="endDate">The end date</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders within the date range</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IOrderRepository.GetActiveOrdersAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets active orders (not completed or cancelled)
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of active orders</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IOrderRepository.GetOrdersNearLocationAsync(System.Double,System.Double,System.Double,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders near a location
+            </summary>
+            <param name="latitude">The latitude</param>
+            <param name="longitude">The longitude</param>
+            <param name="radiusKm">The radius in kilometers</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders near the location</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IPagedResult`1">
+            <summary>
+            Interface for paginated results
+            </summary>
+            <typeparam name="T">The type of items in the result</typeparam>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.IPagedResult`1.Items">
+            <summary>
+            The items in the current page
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.IPagedResult`1.PageNumber">
+            <summary>
+            Current page number (1-based)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.IPagedResult`1.PageSize">
+            <summary>
+            Number of items per page
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.IPagedResult`1.TotalCount">
+            <summary>
+            Total number of items across all pages
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.IPagedResult`1.TotalPages">
+            <summary>
+            Total number of pages
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.IPagedResult`1.HasPreviousPage">
+            <summary>
+            Indicates if there is a previous page
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.IPagedResult`1.HasNextPage">
+            <summary>
+            Indicates if there is a next page
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1">
+            <summary>
+            Read-only repository interface for query operations only
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets an entity by its ID
+            </summary>
+            <param name="id">The entity ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The entity if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all entities
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.FindAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Finds entities based on a predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of matching entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.FirstOrDefaultAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Gets the first entity matching the predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The first matching entity or null</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.AnyAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Checks if any entity matches the predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if any entity matches, false otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.CountAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Counts entities matching the predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Number of matching entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.GetPagedAsync(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets entities with pagination
+            </summary>
+            <param name="pageNumber">Page number (1-based)</param>
+            <param name="pageSize">Number of items per page</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Paginated result</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IReadOnlyRepository`1.GetPagedAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets entities with pagination and filtering
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="pageNumber">Page number (1-based)</param>
+            <param name="pageSize">Number of items per page</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Paginated result</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IRepository`1">
+            <summary>
+            Generic repository interface for basic CRUD operations
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets an entity by its ID
+            </summary>
+            <param name="id">The entity ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The entity if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all entities
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.FindAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Finds entities based on a predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of matching entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.FirstOrDefaultAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Gets the first entity matching the predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The first matching entity or null</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.AnyAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Checks if any entity matches the predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if any entity matches, false otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.CountAsync(System.Linq.Expressions.Expression{System.Func{`0,System.Boolean}},System.Threading.CancellationToken)">
+            <summary>
+            Counts entities matching the predicate
+            </summary>
+            <param name="predicate">The search predicate</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Number of matching entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.AddAsync(`0,System.Threading.CancellationToken)">
+            <summary>
+            Adds a new entity
+            </summary>
+            <param name="entity">The entity to add</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The added entity</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.AddRangeAsync(System.Collections.Generic.IEnumerable{`0},System.Threading.CancellationToken)">
+            <summary>
+            Adds multiple entities
+            </summary>
+            <param name="entities">The entities to add</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The added entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.UpdateAsync(`0,System.Threading.CancellationToken)">
+            <summary>
+            Updates an existing entity
+            </summary>
+            <param name="entity">The entity to update</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated entity</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.UpdateRangeAsync(System.Collections.Generic.IEnumerable{`0},System.Threading.CancellationToken)">
+            <summary>
+            Updates multiple entities
+            </summary>
+            <param name="entities">The entities to update</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.RemoveAsync(`0,System.Threading.CancellationToken)">
+            <summary>
+            Removes an entity
+            </summary>
+            <param name="entity">The entity to remove</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.RemoveRangeAsync(System.Collections.Generic.IEnumerable{`0},System.Threading.CancellationToken)">
+            <summary>
+            Removes multiple entities
+            </summary>
+            <param name="entities">The entities to remove</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IRepository`1.RemoveByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Removes an entity by ID
+            </summary>
+            <param name="id">The entity ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.ISpecification`1">
+            <summary>
+            Specification pattern interface for complex queries
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.Criteria">
+            <summary>
+            The criteria expression
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.Includes">
+            <summary>
+            List of include expressions for eager loading
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.IncludeStrings">
+            <summary>
+            List of string-based includes for eager loading
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.OrderBy">
+            <summary>
+            Ordering expression
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.OrderByDescending">
+            <summary>
+            Descending ordering expression
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.ThenBy">
+            <summary>
+            Then by ordering expression
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.ThenByDescending">
+            <summary>
+            Then by descending ordering expression
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.Take">
+            <summary>
+            Number of items to take
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.Skip">
+            <summary>
+            Number of items to skip
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Contracts.Repositories.ISpecification`1.IsPagingEnabled">
+            <summary>
+            Indicates if paging is enabled
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.ISpecificationRepository`1">
+            <summary>
+            Repository interface that supports the specification pattern
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ISpecificationRepository`1.GetAsync(poc_tracking.Contracts.Repositories.ISpecification{`0},System.Threading.CancellationToken)">
+            <summary>
+            Gets entities based on a specification
+            </summary>
+            <param name="specification">The specification</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of entities matching the specification</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ISpecificationRepository`1.FirstOrDefaultAsync(poc_tracking.Contracts.Repositories.ISpecification{`0},System.Threading.CancellationToken)">
+            <summary>
+            Gets the first entity matching the specification
+            </summary>
+            <param name="specification">The specification</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The first matching entity or null</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ISpecificationRepository`1.CountAsync(poc_tracking.Contracts.Repositories.ISpecification{`0},System.Threading.CancellationToken)">
+            <summary>
+            Counts entities matching the specification
+            </summary>
+            <param name="specification">The specification</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Number of matching entities</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ISpecificationRepository`1.AnyAsync(poc_tracking.Contracts.Repositories.ISpecification{`0},System.Threading.CancellationToken)">
+            <summary>
+            Checks if any entity matches the specification
+            </summary>
+            <param name="specification">The specification</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if any entity matches, false otherwise</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.ITenantRepository">
+            <summary>
+            Repository interface for Tenant entities
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ITenantRepository.GetByNameAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a tenant by name
+            </summary>
+            <param name="name">The tenant name</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The tenant if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ITenantRepository.IsNameAvailableAsync(System.String,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            Checks if a tenant name is available
+            </summary>
+            <param name="name">The tenant name to check</param>
+            <param name="excludeId">Optional ID to exclude from the check</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if the name is available, false otherwise</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.ITransaction">
+            <summary>
+            Interface for database transactions
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ITransaction.CommitAsync(System.Threading.CancellationToken)">
+            <summary>
+            Commits the transaction
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.ITransaction.RollbackAsync(System.Threading.CancellationToken)">
+            <summary>
+            Rolls back the transaction
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IUnitOfWork">
+            <summary>
+            Unit of Work interface for managing transactions and repositories
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUnitOfWork.Repository``1">
+            <summary>
+            Gets a repository for the specified entity type
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+            <returns>Repository instance</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUnitOfWork.ReadOnlyRepository``1">
+            <summary>
+            Gets a read-only repository for the specified entity type
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+            <returns>Read-only repository instance</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUnitOfWork.SpecificationRepository``1">
+            <summary>
+            Gets a specification repository for the specified entity type
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+            <returns>Specification repository instance</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves all changes made in this unit of work
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Number of affected records</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUnitOfWork.BeginTransactionAsync(System.Threading.CancellationToken)">
+            <summary>
+            Begins a new transaction
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Transaction instance</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUnitOfWork.ExecuteInTransactionAsync``1(System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
+            <summary>
+            Executes a function within a transaction
+            </summary>
+            <typeparam name="TResult">The result type</typeparam>
+            <param name="func">The function to execute</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The result of the function</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUnitOfWork.ExecuteInTransactionAsync(System.Func{System.Threading.Tasks.Task},System.Threading.CancellationToken)">
+            <summary>
+            Executes an action within a transaction
+            </summary>
+            <param name="action">The action to execute</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="T:poc_tracking.Contracts.Repositories.IUserRepository">
+            <summary>
+            Repository interface for User entities
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUserRepository.GetByClerkUserIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a user by Clerk user ID
+            </summary>
+            <param name="clerkUserId">The Clerk user ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The user if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUserRepository.GetByEmailAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a user by email
+            </summary>
+            <param name="email">The user email</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The user if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUserRepository.GetByTenantIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets users by tenant ID
+            </summary>
+            <param name="tenantId">The tenant ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of users belonging to the tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Repositories.IUserRepository.IsEmailAvailableAsync(System.String,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            Checks if an email is available
+            </summary>
+            <param name="email">The email to check</param>
+            <param name="excludeId">Optional ID to exclude from the check</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if the email is available, false otherwise</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.IDriverLocationService">
+            <summary>
+            Service interface for driver location operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverLocationService.UpdateDriverLocationAsync(System.Guid,System.Double,System.Double,System.Threading.CancellationToken)">
+            <summary>
+            Updates a driver's current location
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="latitude">The latitude</param>
+            <param name="longitude">The longitude</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated current location</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverLocationService.GetDriverCurrentLocationAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets a driver's current location
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The current location if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverLocationService.GetDriverLocationHistoryAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets location history for a driver
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of driver locations ordered by timestamp</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverLocationService.GetDriverLocationHistoryAsync(System.Guid,System.DateTime,System.DateTime,System.Threading.CancellationToken)">
+            <summary>
+            Gets location history for a driver within a time range
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="startTime">The start time</param>
+            <param name="endTime">The end time</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of driver locations within the time range</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverLocationService.GetDriversNearLocationAsync(System.Double,System.Double,System.Double,System.Threading.CancellationToken)">
+            <summary>
+            Gets drivers within a radius of a location
+            </summary>
+            <param name="latitude">The center latitude</param>
+            <param name="longitude">The center longitude</param>
+            <param name="radiusKm">The radius in kilometers</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of drivers within the radius</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverLocationService.GetLatestDriverLocationAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets the latest location for a driver
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The latest driver location or null</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverLocationService.CleanupOldLocationHistoryAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Cleans up old location history data
+            </summary>
+            <param name="olderThanDays">Delete locations older than this many days</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Number of records deleted</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.IDriverService">
+            <summary>
+            Service interface for driver operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.CreateDriverAsync(System.Guid,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new driver
+            </summary>
+            <param name="userId">The user ID</param>
+            <param name="licenseNumber">The driver's license number</param>
+            <param name="phoneNumber">The driver's phone number</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The created driver</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.GetDriverByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets a driver by ID
+            </summary>
+            <param name="id">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The driver if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.GetAllDriversAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all drivers
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>List of all drivers</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.GetDriverByLicenseNumberAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a driver by license number
+            </summary>
+            <param name="licenseNumber">The license number</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The driver if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.GetDriversByUserAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets drivers by user ID
+            </summary>
+            <param name="userId">The user ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of drivers belonging to the user</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.GetAvailableDriversAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets available drivers (not assigned to active orders)
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of available drivers</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.UpdateDriverAsync(poc_tracking.Models.Driver,System.Threading.CancellationToken)">
+            <summary>
+            Updates a driver
+            </summary>
+            <param name="driver">The driver to update</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated driver</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.DeleteDriverAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a driver
+            </summary>
+            <param name="id">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IDriverService.IsLicenseNumberAvailableAsync(System.String,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            Checks if a license number is available
+            </summary>
+            <param name="licenseNumber">The license number to check</param>
+            <param name="excludeId">Optional ID to exclude from the check</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if the license number is available, false otherwise</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.ILocationService">
+            <summary>
+            Service interface for location operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ILocationService.CreateLocationAsync(System.String,System.Double,System.Double,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new location
+            </summary>
+            <param name="address">The location address</param>
+            <param name="latitude">The latitude</param>
+            <param name="longitude">The longitude</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The created location</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ILocationService.GetLocationByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets a location by ID
+            </summary>
+            <param name="id">The location ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The location if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ILocationService.GetAllLocationsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all locations
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>List of all locations</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ILocationService.GetLocationsNearAsync(System.Double,System.Double,System.Double,System.Threading.CancellationToken)">
+            <summary>
+            Gets locations near a specific point
+            </summary>
+            <param name="latitude">The center latitude</param>
+            <param name="longitude">The center longitude</param>
+            <param name="radiusKm">The radius in kilometers</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of locations within the radius</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ILocationService.UpdateLocationAsync(poc_tracking.Models.Location,System.Threading.CancellationToken)">
+            <summary>
+            Updates a location
+            </summary>
+            <param name="location">The location to update</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated location</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ILocationService.DeleteLocationAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a location
+            </summary>
+            <param name="id">The location ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ILocationService.CalculateDistance(System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Calculates the distance between two locations
+            </summary>
+            <param name="lat1">First location latitude</param>
+            <param name="lon1">First location longitude</param>
+            <param name="lat2">Second location latitude</param>
+            <param name="lon2">Second location longitude</param>
+            <returns>Distance in kilometers</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.IOrderService">
+            <summary>
+            Service interface for order operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.CreateOrderAsync(System.Guid,System.Guid,System.Guid,System.DateTime,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new order
+            </summary>
+            <param name="clientId">The client ID</param>
+            <param name="pickupLocationId">The pickup location ID</param>
+            <param name="dropoffLocationId">The dropoff location ID</param>
+            <param name="requestedAt">When the order was requested</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The created order</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.GetOrderByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets an order by ID
+            </summary>
+            <param name="id">The order ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The order if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.GetAllOrdersAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all orders
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>List of all orders</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.GetOrdersByClientAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders by client ID
+            </summary>
+            <param name="clientId">The client ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders for the client</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.GetOrdersByDriverAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders by driver ID
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders for the driver</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.GetOrdersByStatusAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets orders by status
+            </summary>
+            <param name="status">The order status</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of orders with the specified status</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.GetActiveOrdersAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets active orders (not completed or cancelled)
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of active orders</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.AssignDriverToOrderAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Assigns a driver to an order
+            </summary>
+            <param name="orderId">The order ID</param>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated order</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.UpdateOrderStatusAsync(System.Guid,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Updates the order status
+            </summary>
+            <param name="orderId">The order ID</param>
+            <param name="status">The new status</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated order</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.UpdateOrderAsync(poc_tracking.Models.Order,System.Threading.CancellationToken)">
+            <summary>
+            Updates an order
+            </summary>
+            <param name="order">The order to update</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated order</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.CancelOrderAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Cancels an order
+            </summary>
+            <param name="orderId">The order ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated order</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.CompleteOrderAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Completes an order
+            </summary>
+            <param name="orderId">The order ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated order</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.AssignDriverAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Assigns a driver to an order
+            </summary>
+            <param name="orderId">The order ID</param>
+            <param name="driverId">The driver ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated order if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IOrderService.DeleteOrderAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Deletes an order
+            </summary>
+            <param name="id">The order ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if deleted, false if not found</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.IService">
+            <summary>
+            Base interface for all services
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.ITenantService">
+            <summary>
+            Service interface for tenant operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantService.CreateTenantAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Creates a new tenant
+            </summary>
+            <param name="name">The tenant name</param>
+            <param name="description">Optional description</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The created tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantService.GetTenantByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets a tenant by ID
+            </summary>
+            <param name="id">The tenant ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The tenant if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantService.GetTenantByNameAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a tenant by name
+            </summary>
+            <param name="name">The tenant name</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The tenant if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantService.GetAllTenantsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all tenants
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of all tenants</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantService.UpdateTenantAsync(poc_tracking.Models.Tenant,System.Threading.CancellationToken)">
+            <summary>
+            Updates a tenant
+            </summary>
+            <param name="tenant">The tenant to update</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantService.DeleteTenantAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a tenant
+            </summary>
+            <param name="id">The tenant ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantService.IsTenantNameAvailableAsync(System.String,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            Checks if a tenant name is available
+            </summary>
+            <param name="name">The tenant name to check</param>
+            <param name="excludeId">Optional ID to exclude from the check</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if the name is available, false otherwise</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.IUserService">
+            <summary>
+            Service interface for user operations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.CreateUserAsync(System.String,System.String,System.String,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            Creates a new user
+            </summary>
+            <param name="clerkUserId">The Clerk user ID</param>
+            <param name="fullName">The user's full name</param>
+            <param name="email">The user's email</param>
+            <param name="tenantId">Optional tenant ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The created user</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.GetUserByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets a user by ID
+            </summary>
+            <param name="id">The user ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The user if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.GetUserByClerkIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a user by Clerk user ID
+            </summary>
+            <param name="clerkUserId">The Clerk user ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The user if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.GetUserByEmailAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a user by email
+            </summary>
+            <param name="email">The user email</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The user if found, null otherwise</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.GetAllUsersAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all users
+            </summary>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>List of all users</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.GetUsersByTenantAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets users by tenant ID
+            </summary>
+            <param name="tenantId">The tenant ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Collection of users belonging to the tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.UpdateUserAsync(poc_tracking.Models.User,System.Threading.CancellationToken)">
+            <summary>
+            Updates a user
+            </summary>
+            <param name="user">The user to update</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>The updated user</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.AssignUserToTenantAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Assigns a user to a tenant
+            </summary>
+            <param name="userId">The user ID</param>
+            <param name="tenantId">The tenant ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.RemoveUserFromTenantAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Removes a user from a tenant
+            </summary>
+            <param name="userId">The user ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.DeleteUserAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Deletes a user
+            </summary>
+            <param name="id">The user ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IUserService.IsEmailAvailableAsync(System.String,System.Nullable{System.Guid},System.Threading.CancellationToken)">
+            <summary>
+            Checks if an email is available
+            </summary>
+            <param name="email">The email to check</param>
+            <param name="excludeId">Optional ID to exclude from the check</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>True if the email is available, false otherwise</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.IClerkService">
+            <summary>
+            Service interface for Clerk authentication and user management
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IClerkService.GetCurrentUserAsync">
+            <summary>
+            Gets the current authenticated user from the HTTP context
+            </summary>
+            <returns>The authenticated user or null if not authenticated</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IClerkService.GetCurrentClerkUserId">
+            <summary>
+            Gets the current user's Clerk ID from the JWT token
+            </summary>
+            <returns>The Clerk user ID or null if not authenticated</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IClerkService.GetCurrentTenantId">
+            <summary>
+            Gets the current user's tenant ID
+            </summary>
+            <returns>The tenant ID or null if not authenticated</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IClerkService.SyncUserFromClerkAsync(System.String,System.String,System.String,System.Nullable{System.Guid},System.String)">
+            <summary>
+            Syncs a user from Clerk webhook data
+            </summary>
+            <param name="clerkUserId">The Clerk user ID</param>
+            <param name="email">The user's email</param>
+            <param name="fullName">The user's full name</param>
+            <param name="tenantId">The tenant ID (optional)</param>
+            <param name="role">The user's role (default: member)</param>
+            <returns>The synced user</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IClerkService.CreateOrganizationAsync(System.String,System.String,System.String)">
+            <summary>
+            Creates a new organization (tenant) and assigns the user as owner
+            </summary>
+            <param name="clerkUserId">The Clerk user ID</param>
+            <param name="organizationName">The organization name</param>
+            <param name="description">Optional description</param>
+            <returns>The created tenant and user</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.IClerkService.VerifyWebhookSignature(System.String,System.String)">
+            <summary>
+            Verifies a Clerk webhook signature
+            </summary>
+            <param name="payload">The webhook payload</param>
+            <param name="signature">The webhook signature</param>
+            <returns>True if the signature is valid</returns>
+        </member>
+        <member name="T:poc_tracking.Contracts.Services.ITenantContext">
+            <summary>
+            Service for accessing current tenant context
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantContext.GetCurrentTenantId">
+            <summary>
+            Gets the current tenant ID
+            </summary>
+            <returns>The tenant ID or null if not available</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantContext.GetCurrentUserId">
+            <summary>
+            Gets the current user ID
+            </summary>
+            <returns>The user ID or null if not available</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantContext.GetCurrentUserRole">
+            <summary>
+            Gets the current user role
+            </summary>
+            <returns>The user role or null if not available</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantContext.HasRole(System.String)">
+            <summary>
+            Checks if the current user has the specified role
+            </summary>
+            <param name="role">The role to check</param>
+            <returns>True if the user has the role</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantContext.IsOwnerOrAdmin">
+            <summary>
+            Checks if the current user is an owner or admin
+            </summary>
+            <returns>True if the user is owner or admin</returns>
+        </member>
+        <member name="M:poc_tracking.Contracts.Services.ITenantContext.RequireTenantId">
+            <summary>
+            Ensures the current user has a tenant
+            </summary>
+            <returns>The tenant ID</returns>
+            <exception cref="T:System.UnauthorizedAccessException">Thrown if no tenant is available</exception>
+        </member>
+        <member name="T:poc_tracking.Controllers.BaseController">
+            <summary>
+            Base controller providing common functionality for all API controllers
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.BaseController.CreateResponse``1(System.Int32,System.String,``0,System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates a standardized API response
+            </summary>
+            <typeparam name="T">The type of data being returned</typeparam>
+            <param name="statusCode">HTTP status code</param>
+            <param name="message">Response message</param>
+            <param name="data">Response data (optional)</param>
+            <param name="errors">List of errors (optional)</param>
+            <returns>Standardized API response</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.BaseController.CreateResponse(System.Int32,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates a standardized API response without data
+            </summary>
+            <param name="statusCode">HTTP status code</param>
+            <param name="message">Response message</param>
+            <param name="errors">List of errors (optional)</param>
+            <returns>Standardized API response</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.ClerkWebhookController">
+            <summary>
+            Controller for handling Clerk webhooks
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.ClerkWebhookController.HandleUserWebhook">
+            <summary>
+            Handles Clerk user webhooks for user synchronization
+            </summary>
+            <returns>Success response</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.ClerkWebhookPayload">
+            <summary>
+            Clerk webhook payload structure
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.ClerkUserData">
+            <summary>
+            Clerk user data structure
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.ClerkEmailAddress">
+            <summary>
+            Clerk email address structure
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.ClerkOrganizationData">
+            <summary>
+            Clerk organization data structure
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.ClerkOrganizationMembershipData">
+            <summary>
+            Clerk organization membership data structure
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.DriverLocationsController">
+            <summary>
+            Controller for managing driver locations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriverLocationsController.UpdateCurrentLocation(poc_tracking.Models.DTOs.UpdateDriverLocationDto)">
+            <summary>
+            Updates the current location of a driver
+            </summary>
+            <param name="updateLocationDto">The location update data</param>
+            <returns>The updated driver location</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriverLocationsController.GetCurrentLocation(System.Guid)">
+            <summary>
+            Gets the current location of a driver
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <returns>The current location of the driver</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriverLocationsController.GetLocationHistory(System.Guid,System.Int32)">
+            <summary>
+            Gets the location history of a driver
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <param name="limit">Maximum number of records to return (default: 50)</param>
+            <returns>List of driver location history</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriverLocationsController.GetDriversNearLocation(System.Double,System.Double,System.Double)">
+            <summary>
+            Gets drivers near a specific location
+            </summary>
+            <param name="latitude">Latitude of the center point</param>
+            <param name="longitude">Longitude of the center point</param>
+            <param name="radiusKm">Radius in kilometers (default: 5)</param>
+            <returns>List of nearby drivers with their current locations</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.DriversController">
+            <summary>
+            Controller for managing drivers
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.GetDrivers">
+            <summary>
+            Gets all drivers
+            </summary>
+            <returns>List of all drivers</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.GetDriver(System.Guid)">
+            <summary>
+            Gets a specific driver by ID
+            </summary>
+            <param name="id">The driver ID</param>
+            <returns>The driver if found</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.GetDriversByUser(System.Guid)">
+            <summary>
+            Gets drivers by user ID
+            </summary>
+            <param name="userId">The user ID</param>
+            <returns>List of drivers for the user</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.GetAvailableDrivers">
+            <summary>
+            Gets available drivers
+            </summary>
+            <returns>List of available drivers</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.CreateDriver(poc_tracking.Models.DTOs.CreateDriverDto)">
+            <summary>
+            Creates a new driver
+            </summary>
+            <param name="createDriverDto">The driver creation data</param>
+            <returns>The created driver</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.UpdateDriver(System.Guid,poc_tracking.Models.DTOs.UpdateDriverDto)">
+            <summary>
+            Updates an existing driver
+            </summary>
+            <param name="id">The driver ID</param>
+            <param name="updateDriverDto">The driver update data</param>
+            <returns>The updated driver</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.DeleteDriver(System.Guid)">
+            <summary>
+            Deletes a driver
+            </summary>
+            <param name="id">The driver ID</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.DriversController.CheckLicenseAvailability(System.String,System.Nullable{System.Guid})">
+            <summary>
+            Checks if a license number is available
+            </summary>
+            <param name="licenseNumber">The license number to check</param>
+            <param name="excludeId">Optional driver ID to exclude from check</param>
+            <returns>Availability status</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.LocationsController">
+            <summary>
+            Controller for managing locations
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.LocationsController.GetLocations">
+            <summary>
+            Gets all locations
+            </summary>
+            <returns>List of all locations</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.LocationsController.GetLocation(System.Guid)">
+            <summary>
+            Gets a specific location by ID
+            </summary>
+            <param name="id">The location ID</param>
+            <returns>The location if found</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.LocationsController.GetLocationsNear(System.Double,System.Double,System.Double)">
+            <summary>
+            Gets locations near a specific point
+            </summary>
+            <param name="latitude">Latitude of the center point</param>
+            <param name="longitude">Longitude of the center point</param>
+            <param name="radiusKm">Radius in kilometers (default: 10)</param>
+            <returns>List of nearby locations</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.LocationsController.CreateLocation(poc_tracking.Models.DTOs.CreateLocationDto)">
+            <summary>
+            Creates a new location
+            </summary>
+            <param name="createLocationDto">The location creation data</param>
+            <returns>The created location</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.LocationsController.UpdateLocation(System.Guid,poc_tracking.Models.DTOs.UpdateLocationDto)">
+            <summary>
+            Updates an existing location
+            </summary>
+            <param name="id">The location ID</param>
+            <param name="updateLocationDto">The location update data</param>
+            <returns>The updated location</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.LocationsController.DeleteLocation(System.Guid)">
+            <summary>
+            Deletes a location
+            </summary>
+            <param name="id">The location ID</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.OrdersController">
+            <summary>
+            Controller for managing orders
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.GetOrders">
+            <summary>
+            Gets all orders for the current tenant
+            </summary>
+            <returns>List of all orders for the current tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.GetOrder(System.Guid)">
+            <summary>
+            Gets a specific order by ID
+            </summary>
+            <param name="id">The order ID</param>
+            <returns>The order if found</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.GetOrdersByClient(System.Guid)">
+            <summary>
+            Gets orders by client ID
+            </summary>
+            <param name="clientId">The client ID</param>
+            <returns>List of orders for the client</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.GetOrdersByDriver(System.Guid)">
+            <summary>
+            Gets orders by driver ID
+            </summary>
+            <param name="driverId">The driver ID</param>
+            <returns>List of orders for the driver</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.CreateOrder(poc_tracking.Models.DTOs.CreateOrderDto)">
+            <summary>
+            Creates a new order
+            </summary>
+            <param name="createOrderDto">The order creation data</param>
+            <returns>The created order</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.AssignDriver(System.Guid,poc_tracking.Models.DTOs.AssignDriverDto)">
+            <summary>
+            Assigns a driver to an order
+            </summary>
+            <param name="id">The order ID</param>
+            <param name="assignDriverDto">The driver assignment data</param>
+            <returns>The updated order</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.UpdateStatus(System.Guid,poc_tracking.Models.DTOs.UpdateOrderStatusDto)">
+            <summary>
+            Updates order status
+            </summary>
+            <param name="id">The order ID</param>
+            <param name="updateStatusDto">The status update data</param>
+            <returns>The updated order</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrdersController.DeleteOrder(System.Guid)">
+            <summary>
+            Deletes an order
+            </summary>
+            <param name="id">The order ID</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.OrganizationsController">
+            <summary>
+            Controller for managing organizations (tenants)
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrganizationsController.CreateOrganization(poc_tracking.Controllers.CreateOrganizationDto)">
+            <summary>
+            Creates a new organization and assigns the current user as owner
+            </summary>
+            <param name="createOrganizationDto">The organization creation data</param>
+            <returns>The created organization</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.OrganizationsController.GetMyOrganization">
+            <summary>
+            Gets the current user's organization
+            </summary>
+            <returns>The user's organization</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.CreateOrganizationDto">
+            <summary>
+            Data Transfer Object for creating an organization
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.CreateOrganizationDto.Name">
+            <summary>
+            Organization name
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.CreateOrganizationDto.Description">
+            <summary>
+            Optional description
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.OrganizationDto">
+            <summary>
+            Data Transfer Object for organization response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.OrganizationDto.Id">
+            <summary>
+            Organization unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.OrganizationDto.Name">
+            <summary>
+            Organization name
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.OrganizationDto.Description">
+            <summary>
+            Optional description
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.OrganizationDto.CreatedAt">
+            <summary>
+            Creation timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.OrganizationDto.UpdatedAt">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Controllers.OrganizationDto.UserRole">
+            <summary>
+            Current user's role in the organization
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.TenantInfoController">
+            <summary>
+            Controller for tenant information and context
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantInfoController.GetCurrentTenantInfo">
+            <summary>
+            Gets current tenant and user information
+            </summary>
+            <returns>Current tenant and user context</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantInfoController.GetTenantStats">
+            <summary>
+            Gets tenant statistics (owner/admin only)
+            </summary>
+            <returns>Tenant statistics</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.TenantInfoDto">
+            <summary>
+            Data Transfer Object for tenant information
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.TenantStatsDto">
+            <summary>
+            Data Transfer Object for tenant statistics
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Controllers.TenantsController">
+            <summary>
+            Controller for managing tenants (organizations)
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantsController.GetTenants">
+            <summary>
+            Gets all tenants
+            </summary>
+            <returns>List of all tenants</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantsController.GetTenant(System.Guid)">
+            <summary>
+            Gets a specific tenant by ID
+            </summary>
+            <param name="id">Tenant ID</param>
+            <returns>Tenant details</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantsController.CreateTenant(poc_tracking.Models.DTOs.CreateTenantDto)">
+            <summary>
+            Creates a new tenant
+            </summary>
+            <param name="createTenantDto">Tenant creation data</param>
+            <returns>Created tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantsController.UpdateTenant(System.Guid,poc_tracking.Models.DTOs.UpdateTenantDto)">
+            <summary>
+            Updates an existing tenant
+            </summary>
+            <param name="id">Tenant ID</param>
+            <param name="updateTenantDto">Tenant update data</param>
+            <returns>Updated tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantsController.DeleteTenant(System.Guid)">
+            <summary>
+            Deletes a tenant
+            </summary>
+            <param name="id">Tenant ID</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.TenantsController.CheckNameAvailability(System.String,System.Nullable{System.Guid})">
+            <summary>
+            Checks if a tenant name is available
+            </summary>
+            <param name="name">Tenant name to check</param>
+            <param name="excludeId">Optional tenant ID to exclude from check</param>
+            <returns>Availability status</returns>
+        </member>
+        <member name="T:poc_tracking.Controllers.UsersController">
+            <summary>
+            Controller for managing users
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.GetUsers">
+            <summary>
+            Gets all users
+            </summary>
+            <returns>List of all users</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.GetUser(System.Guid)">
+            <summary>
+            Gets a specific user by ID
+            </summary>
+            <param name="id">User ID</param>
+            <returns>User details</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.GetUserByClerkId(System.String)">
+            <summary>
+            Gets a user by Clerk user ID
+            </summary>
+            <param name="clerkUserId">Clerk user ID</param>
+            <returns>User details</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.GetUsersByTenant(System.Guid)">
+            <summary>
+            Gets users by tenant ID
+            </summary>
+            <param name="tenantId">Tenant ID</param>
+            <returns>List of users belonging to the tenant</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.CreateUser(poc_tracking.Models.DTOs.CreateUserDto)">
+            <summary>
+            Creates a new user
+            </summary>
+            <param name="createUserDto">User creation data</param>
+            <returns>Created user</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.UpdateUser(System.Guid,poc_tracking.Models.DTOs.UpdateUserDto)">
+            <summary>
+            Updates an existing user
+            </summary>
+            <param name="id">User ID</param>
+            <param name="updateUserDto">User update data</param>
+            <returns>Updated user</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.DeleteUser(System.Guid)">
+            <summary>
+            Deletes a user
+            </summary>
+            <param name="id">User ID</param>
+            <returns>Success message</returns>
+        </member>
+        <member name="M:poc_tracking.Controllers.UsersController.CheckEmailAvailability(System.String,System.Nullable{System.Guid})">
+            <summary>
+            Checks if an email is available
+            </summary>
+            <param name="email">Email to check</param>
+            <param name="excludeId">Optional user ID to exclude from check</param>
+            <returns>Availability status</returns>
+        </member>
+        <member name="T:poc_tracking.DependencyInjection.ServiceCollectionExtensions">
+            <summary>
+            Extension methods for configuring dependency injection
+            </summary>
+        </member>
+        <member name="M:poc_tracking.DependencyInjection.ServiceCollectionExtensions.AddApplicationServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Adds all application services to the dependency injection container
+            </summary>
+            <param name="services">The service collection</param>
+            <param name="configuration">The configuration</param>
+            <returns>The service collection for chaining</returns>
+        </member>
+        <member name="T:poc_tracking.Middleware.TenantMiddleware">
+            <summary>
+            Middleware to extract and validate tenant information from authenticated user
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:poc_tracking.Migrations.AddAuditFields">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddAuditFields.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddAuditFields.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddAuditFields.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:poc_tracking.Migrations.AddUserRoleField">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddUserRoleField.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddUserRoleField.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddUserRoleField.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:poc_tracking.Migrations.AddTenantIsolation">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddTenantIsolation.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddTenantIsolation.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:poc_tracking.Migrations.AddTenantIsolation.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:poc_tracking.Models.Configuration.ClerkConfiguration">
+            <summary>
+            Configuration settings for Clerk authentication
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Configuration.ClerkConfiguration.PublishableKey">
+            <summary>
+            Clerk publishable key for frontend authentication
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Configuration.ClerkConfiguration.SecretKey">
+            <summary>
+            Clerk secret key for backend API verification
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Configuration.ClerkConfiguration.WebhookSecret">
+            <summary>
+            Clerk webhook secret for webhook verification
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Configuration.ClerkConfiguration.ApplicationId">
+            <summary>
+            Clerk application ID
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.CreateClientDto">
+            <summary>
+            Data Transfer Object for Client creation
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateClientDto.UserId">
+            <summary>
+            User ID (linked to Clerk user)
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.ClientDto">
+            <summary>
+            Data Transfer Object for Client response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.ClientDto.Id">
+            <summary>
+            Client unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.ClientDto.UserId">
+            <summary>
+            User ID (linked to Clerk user)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.ClientDto.User">
+            <summary>
+            User information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.ClientDto.CreatedAt">
+            <summary>
+            Creation timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.ClientDto.UpdatedAt">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.ClientDto.CreatedBy">
+            <summary>
+            User who created this client
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.ClientDto.UpdatedBy">
+            <summary>
+            User who last updated this client
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.CreateDriverDto">
+            <summary>
+            Data Transfer Object for Driver creation
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateDriverDto.UserId">
+            <summary>
+            User ID (linked to Clerk user)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateDriverDto.LicenseNumber">
+            <summary>
+            Driver's license number
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateDriverDto.PhoneNumber">
+            <summary>
+            Driver's phone number
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UpdateDriverDto">
+            <summary>
+            Data Transfer Object for Driver updates
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateDriverDto.LicenseNumber">
+            <summary>
+            Driver's license number
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateDriverDto.PhoneNumber">
+            <summary>
+            Driver's phone number
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.DriverDto">
+            <summary>
+            Data Transfer Object for Driver response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.Id">
+            <summary>
+            Driver unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.UserId">
+            <summary>
+            User ID (linked to Clerk user)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.User">
+            <summary>
+            User information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.LicenseNumber">
+            <summary>
+            Driver's license number
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.PhoneNumber">
+            <summary>
+            Driver's phone number
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.CreatedAt">
+            <summary>
+            Creation timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.UpdatedAt">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.CreatedBy">
+            <summary>
+            User who created this driver
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverDto.UpdatedBy">
+            <summary>
+            User who last updated this driver
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UpdateDriverLocationDto">
+            <summary>
+            Data Transfer Object for updating driver current location
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateDriverLocationDto.DriverId">
+            <summary>
+            Driver ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateDriverLocationDto.Latitude">
+            <summary>
+            Latitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateDriverLocationDto.Longitude">
+            <summary>
+            Longitude coordinate
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.DriverCurrentLocationDto">
+            <summary>
+            Data Transfer Object for Driver current location response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverCurrentLocationDto.DriverId">
+            <summary>
+            Driver ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverCurrentLocationDto.Driver">
+            <summary>
+            Driver information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverCurrentLocationDto.Latitude">
+            <summary>
+            Latitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverCurrentLocationDto.Longitude">
+            <summary>
+            Longitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverCurrentLocationDto.LastUpdated">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.DriverLocationDto">
+            <summary>
+            Data Transfer Object for Driver location history response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverLocationDto.Id">
+            <summary>
+            Location unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverLocationDto.DriverId">
+            <summary>
+            Driver ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverLocationDto.Driver">
+            <summary>
+            Driver information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverLocationDto.Latitude">
+            <summary>
+            Latitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverLocationDto.Longitude">
+            <summary>
+            Longitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.DriverLocationDto.Timestamp">
+            <summary>
+            Location timestamp
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.CreateLocationDto">
+            <summary>
+            Data Transfer Object for Location creation
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateLocationDto.Address">
+            <summary>
+            Location address
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateLocationDto.Latitude">
+            <summary>
+            Latitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateLocationDto.Longitude">
+            <summary>
+            Longitude coordinate
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UpdateLocationDto">
+            <summary>
+            Data Transfer Object for Location updates
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateLocationDto.Address">
+            <summary>
+            Location address
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateLocationDto.Latitude">
+            <summary>
+            Latitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateLocationDto.Longitude">
+            <summary>
+            Longitude coordinate
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.LocationDto">
+            <summary>
+            Data Transfer Object for Location response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.Id">
+            <summary>
+            Location unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.Address">
+            <summary>
+            Location address
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.Latitude">
+            <summary>
+            Latitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.Longitude">
+            <summary>
+            Longitude coordinate
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.CreatedAt">
+            <summary>
+            Creation timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.UpdatedAt">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.CreatedBy">
+            <summary>
+            User who created this location
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.LocationDto.UpdatedBy">
+            <summary>
+            User who last updated this location
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.CreateOrderDto">
+            <summary>
+            Data Transfer Object for Order creation
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateOrderDto.ClientId">
+            <summary>
+            Client ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateOrderDto.PickupLocationId">
+            <summary>
+            Pickup location ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateOrderDto.DropoffLocationId">
+            <summary>
+            Dropoff location ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateOrderDto.RequestedAt">
+            <summary>
+            When the order was requested
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UpdateOrderDto">
+            <summary>
+            Data Transfer Object for Order updates
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateOrderDto.Status">
+            <summary>
+            Order status
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateOrderDto.DriverId">
+            <summary>
+            Driver ID (optional)
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.AssignDriverDto">
+            <summary>
+            Data Transfer Object for assigning driver to order
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.AssignDriverDto.DriverId">
+            <summary>
+            Driver ID to assign
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UpdateOrderStatusDto">
+            <summary>
+            Data Transfer Object for updating order status
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateOrderStatusDto.Status">
+            <summary>
+            New order status
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.OrderDto">
+            <summary>
+            Data Transfer Object for Order response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.Id">
+            <summary>
+            Order unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.ClientId">
+            <summary>
+            Client ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.Client">
+            <summary>
+            Client information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.PickupLocationId">
+            <summary>
+            Pickup location ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.PickupLocation">
+            <summary>
+            Pickup location information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.DropoffLocationId">
+            <summary>
+            Dropoff location ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.DropoffLocation">
+            <summary>
+            Dropoff location information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.RequestedAt">
+            <summary>
+            When the order was requested
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.Status">
+            <summary>
+            Order status
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.DriverId">
+            <summary>
+            Driver ID (optional)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.Driver">
+            <summary>
+            Driver information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.CreatedAt">
+            <summary>
+            Creation timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.UpdatedAt">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.CreatedBy">
+            <summary>
+            User who created this order
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.OrderDto.UpdatedBy">
+            <summary>
+            User who last updated this order
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.CreateTenantDto">
+            <summary>
+            Data Transfer Object for Tenant creation
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateTenantDto.Name">
+            <summary>
+            Tenant name (company name)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateTenantDto.Description">
+            <summary>
+            Optional description
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UpdateTenantDto">
+            <summary>
+            Data Transfer Object for Tenant updates
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateTenantDto.Name">
+            <summary>
+            Tenant name (company name)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateTenantDto.Description">
+            <summary>
+            Optional description
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.TenantDto">
+            <summary>
+            Data Transfer Object for Tenant response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.TenantDto.Id">
+            <summary>
+            Tenant unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.TenantDto.Name">
+            <summary>
+            Tenant name (company name)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.TenantDto.Description">
+            <summary>
+            Optional description
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.TenantDto.CreatedAt">
+            <summary>
+            Creation timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.TenantDto.UpdatedAt">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.TenantDto.CreatedBy">
+            <summary>
+            User who created the tenant
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.TenantDto.UpdatedBy">
+            <summary>
+            User who last updated the tenant
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.CreateUserDto">
+            <summary>
+            Data Transfer Object for User creation
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateUserDto.ClerkUserId">
+            <summary>
+            Clerk user ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateUserDto.FullName">
+            <summary>
+            User's full name
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateUserDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.CreateUserDto.TenantId">
+            <summary>
+            Tenant ID (required for tenant isolation)
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UpdateUserDto">
+            <summary>
+            Data Transfer Object for User updates
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateUserDto.FullName">
+            <summary>
+            User's full name
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateUserDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UpdateUserDto.TenantId">
+            <summary>
+            Tenant ID
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.DTOs.UserDto">
+            <summary>
+            Data Transfer Object for User response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.Id">
+            <summary>
+            User unique identifier
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.ClerkUserId">
+            <summary>
+            Clerk user ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.FullName">
+            <summary>
+            User's full name
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.Email">
+            <summary>
+            User's email address
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.TenantId">
+            <summary>
+            Tenant ID
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.Tenant">
+            <summary>
+            Tenant information
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.CreatedAt">
+            <summary>
+            Creation timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.UpdatedAt">
+            <summary>
+            Last update timestamp
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.CreatedBy">
+            <summary>
+            User who created this user
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.DTOs.UserDto.UpdatedBy">
+            <summary>
+            User who last updated this user
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.Responses.ApiResponse`1">
+            <summary>
+            Standard API response wrapper
+            </summary>
+            <typeparam name="T">The type of data being returned</typeparam>
+        </member>
+        <member name="P:poc_tracking.Models.Responses.ApiResponse`1.Success">
+            <summary>
+            Indicates if the request was successful
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Responses.ApiResponse`1.StatusCode">
+            <summary>
+            HTTP status code
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Responses.ApiResponse`1.Message">
+            <summary>
+            Response message
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Responses.ApiResponse`1.Data">
+            <summary>
+            Response data
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Responses.ApiResponse`1.Errors">
+            <summary>
+            List of validation errors (if any)
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Responses.ApiResponse`1.Timestamp">
+            <summary>
+            Timestamp of the response
+            </summary>
+        </member>
+        <member name="P:poc_tracking.Models.Responses.ApiResponse`1.CorrelationId">
+            <summary>
+            Request correlation ID for tracking
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Models.Responses.ApiResponse`1.SuccessResponse(`0,System.String,System.Int32)">
+            <summary>
+            Creates a successful response
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Models.Responses.ApiResponse`1.SuccessResponse(System.String,System.Int32)">
+            <summary>
+            Creates a successful response without data
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Models.Responses.ApiResponse`1.ErrorResponse(System.String,System.Int32,System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates an error response
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Models.Responses.ApiResponse`1.ValidationErrorResponse(System.Collections.Generic.List{System.String},System.String)">
+            <summary>
+            Creates a validation error response
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Models.Responses.ApiResponse">
+            <summary>
+            Non-generic API response for operations without return data
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Models.Responses.ApiResponse.SuccessResponse(System.String,System.Int32)">
+            <summary>
+            Creates a successful response
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Models.Responses.ApiResponse.ErrorResponse(System.String,System.Int32,System.Collections.Generic.List{System.String})">
+            <summary>
+            Creates an error response
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Models.Responses.ApiResponse.ValidationErrorResponse(System.Collections.Generic.List{System.String},System.String)">
+            <summary>
+            Creates a validation error response
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Repositories.BaseRepository`1">
+            <summary>
+            Base repository implementation providing common CRUD operations
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="T:poc_tracking.Repositories.DriverLocationRepository">
+            <summary>
+            Repository implementation for DriverLocation entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Repositories.DriverRepository">
+            <summary>
+            Repository implementation for Driver entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Repositories.OrderRepository">
+            <summary>
+            Repository implementation for Order entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Repositories.PagedResult`1">
+            <summary>
+            Implementation of paginated results
+            </summary>
+            <typeparam name="T">The type of items in the result</typeparam>
+        </member>
+        <member name="T:poc_tracking.Repositories.ReadOnlyRepository`1">
+            <summary>
+            Read-only repository implementation for query operations only
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="T:poc_tracking.Repositories.Specification`1">
+            <summary>
+            Specification implementation for complex queries
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="T:poc_tracking.Repositories.SpecificationRepository`1">
+            <summary>
+            Repository implementation that supports the specification pattern
+            </summary>
+            <typeparam name="TEntity">The entity type</typeparam>
+        </member>
+        <member name="T:poc_tracking.Repositories.TenantAwareRepository`1">
+            <summary>
+            Tenant-aware repository that automatically filters entities by tenant
+            </summary>
+            <typeparam name="TEntity">The entity type that implements ITenantEntity</typeparam>
+        </member>
+        <member name="M:poc_tracking.Repositories.TenantAwareRepository`1.GetByTenantIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets entities for a specific tenant (admin/owner only)
+            </summary>
+            <param name="tenantId">The tenant ID</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns>Entities for the specified tenant</returns>
+        </member>
+        <member name="T:poc_tracking.Repositories.TenantRepository">
+            <summary>
+            Repository implementation for Tenant entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Repositories.Transaction">
+            <summary>
+            Database transaction implementation
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Repositories.UnitOfWork">
+            <summary>
+            Unit of Work implementation for managing transactions and repositories
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Repositories.UserRepository">
+            <summary>
+            Repository implementation for User entities
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Services.ClerkService">
+            <summary>
+            Service implementation for Clerk authentication and user management
+            </summary>
+        </member>
+        <member name="M:poc_tracking.Services.ClerkService.CreateOrganizationAsync(System.String,System.String,System.String)">
+            <summary>
+            Creates a new organization (tenant) and assigns the user as owner
+            </summary>
+            <param name="clerkUserId">The Clerk user ID</param>
+            <param name="organizationName">The organization name</param>
+            <param name="description">Optional description</param>
+            <returns>The created tenant and user</returns>
+        </member>
+        <member name="T:poc_tracking.Services.DriverLocationService">
+            <summary>
+            Service implementation for driver location operations
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Services.DriverService">
+            <summary>
+            Service implementation for driver operations
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Services.LocationService">
+            <summary>
+            Service implementation for location operations
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Services.OrderService">
+            <summary>
+            Service implementation for order operations
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Services.TenantContext">
+            <summary>
+            Implementation of tenant context service
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Services.TenantService">
+            <summary>
+            Service implementation for tenant operations
+            </summary>
+        </member>
+        <member name="T:poc_tracking.Services.UserService">
+            <summary>
+            Service implementation for user operations
+            </summary>
+        </member>
+    </members>
+</doc>
